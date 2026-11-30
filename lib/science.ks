@@ -13,7 +13,7 @@ DECLARE FUNCTION isValidExperimentEvent {
     DECLARE PARAMETER eventName.
 
     RETURN NOT (eventName = "" OR eventName = "_" OR eventName:TOLOWER() = "_").
-}. 
+}.
 
 // TRUE if ship has any experiment
 DECLARE FUNCTION shipHasExperiments {
@@ -66,7 +66,7 @@ DECLARE FUNCTION listAvailableExperiments {
     }.
 
     RETURN results.
-}. 
+}.
 
 // Starts or stops an experiment
 DECLARE FUNCTION toggleExperimentEvent {
@@ -100,7 +100,7 @@ DECLARE FUNCTION toggleExperimentEvent {
     }
 
     RETURN FALSE.
-}. 
+}.
 
 // BACKUP (unused): alternative toggle that fires every matching module instead of the first.
 // Kept until the original toggleExperimentEvent is re-verified in game. Note: unequipped
@@ -157,7 +157,7 @@ DECLARE FUNCTION getExperimentEnabled {
     }.
 
     RETURN FALSE.
-}. 
+}.
 
 // Enabled state for each experiment in list
 DECLARE FUNCTION refreshExperimentState {
@@ -170,5 +170,5 @@ DECLARE FUNCTION refreshExperimentState {
     }
 
     RETURN state.
-}. 
+}.
 // --------------------------------------------------------------
