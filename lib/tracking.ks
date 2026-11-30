@@ -49,8 +49,18 @@ DECLARE FUNCTION monitorEngines {
     LOCAL startupGrace IS MAX(spoolupTime, 0.7). // seconds
     LOCAL thrustSeen IS FALSE.
     LOCAL thrustStartTime IS 0.
+    LOCAL mainPhaseStartTime IS -1. // When "main" phase was first seen, starts the ignition grace window.
+    LOCAL checkInterval IS 0.1. // seconds
+    LOCAL nextCheck IS 0.
 
-    WHEN TRUE THEN {
+    // Time-gated condition instead of WAIT in the body: triggers must not block the scheduler.
+    WHEN TIME:SECONDS >= nextCheck THEN {
+        SET nextCheck TO TIME:SECONDS + checkInterval.
+        IF flightData["phase"] = "main" AND mainPhaseStartTime < 0 {
+            SET mainPhaseStartTime TO TIME:SECONDS.
+        }.
+        LOCAL ignitionGraceOver IS mainPhaseStartTime >= 0 AND TIME:SECONDS > mainPhaseStartTime + startupGrace.
+
         LOCAL engines IS SHIP:PARTSTAGGED(engineTag).
         FOR engine IN engines {
             // Fuel Check
@@ -59,6 +69,10 @@ DECLARE FUNCTION monitorEngines {
                 SET hasFuel TO TRUE.
             }.
             IF engine:THRUST > 0 {
+                // Separate line: thrust arrived after an ignition failure was reported.
+                IF ignitionFailureReported AND NOT engineWasRunning {
+                    logMessage("Delayed ignition: thrust " + ROUND(TIME:SECONDS - mainPhaseStartTime, 2) + "s after main phase start.", "alert", TRUE, FALSE, TRUE).
+                }.
                 SET engineWasRunning TO TRUE.
 
                 IF NOT thrustSeen {
@@ -67,8 +81,8 @@ DECLARE FUNCTION monitorEngines {
                 }.
             }.
 
-            // Ignition failure
-            IF flightData["phase"] = "main" AND hasFuel AND engine:THRUST = 0 AND NOT (engineWasRunning OR ignitionFailureReported) {
+            // Ignition failure, only after the spool-up grace so a slow start isn't reported as failed
+            IF flightData["phase"] = "main" AND ignitionGraceOver AND hasFuel AND engine:THRUST = 0 AND NOT (engineWasRunning OR ignitionFailureReported) {
                 logMessage("Engine ignition failure detected.", "critical", TRUE, TRUE, TRUE).
                 playEngineFailureAlarm().
                 SET ignitionFailureReported TO TRUE.
@@ -110,7 +124,6 @@ DECLARE FUNCTION monitorEngines {
             }.
         }.
 
-        WAIT 0.1.
         PRESERVE.
     }.
 }.

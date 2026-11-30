@@ -102,6 +102,47 @@ DECLARE FUNCTION toggleExperimentEvent {
     RETURN FALSE.
 }. 
 
+// BACKUP (unused): alternative toggle that fires every matching module instead of the first.
+// Kept until the original toggleExperimentEvent is re-verified in game. Note: unequipped
+// slots can also expose matching actions, so the first-match behaviour above is intentional.
+// DECLARE FUNCTION toggleExperimentEventAll {
+//     DECLARE PARAMETER eventName.
+//
+//     IF NOT isValidExperimentEvent(eventName) {
+//         RETURN FALSE.
+//     }.
+//
+//     LOCAL key IS eventName:TOLOWER().
+//     LOCAL turningOn IS NOT getExperimentEnabled(eventName).
+//     LOCAL wantPrefix IS "stop:".
+//     IF turningOn {
+//         SET wantPrefix TO "start:".
+//     }.
+//     LOCAL fired IS 0.
+//
+//     FOR part IN SHIP:PARTS {
+//         FOR idx IN RANGE(0, part:MODULES:LENGTH) {
+//             LOCAL moduleRef IS part:GETMODULEBYINDEX(idx).
+//
+//             IF moduleRef:NAME:TOLOWER() = "experiment" {
+//                 FOR actionName IN moduleRef:ALLACTIONNAMES {
+//                     LOCAL lowerAction IS actionName:TOLOWER().
+//                     IF lowerAction:STARTSWITH(wantPrefix) AND lowerAction:REPLACE(wantPrefix, ""):TRIM() = key {
+//                         moduleRef:DOACTION(actionName, TRUE).
+//                         SET fired TO fired + 1.
+//                     }.
+//                 }
+//             }.
+//         }
+//     }
+//
+//     IF fired > 0 {
+//         SET experimentEnabledState[key] TO turningOn.
+//         RETURN TRUE.
+//     }.
+//     RETURN FALSE.
+// }.
+
 // TRUE if experiment is running
 DECLARE FUNCTION getExperimentEnabled {
     DECLARE PARAMETER eventName.
