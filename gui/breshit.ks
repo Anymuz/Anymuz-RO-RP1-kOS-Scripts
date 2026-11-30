@@ -20,6 +20,25 @@ DECLARE FUNCTION resetBreshitDefaults {
     SET userInputs["hasAutoDestruct"] TO hasAutoDestruct.
 }.
 
+// userInputs key -> input widget, filled by buildBreshitSystemsPanel.
+GLOBAL breshitInputWidgets IS LEXICON().
+
+// Writes current userInputs back into the input widgets so the display matches what flight reads.
+DECLARE FUNCTION syncBreshitInputWidgets {
+    FOR key IN breshitInputWidgets:KEYS {
+        LOCAL widget IS breshitInputWidgets[key].
+        LOCAL value IS userInputs[key].
+        IF value:ISTYPE("Boolean") {
+            SET widget:PRESSED TO value.
+        } ELSE {
+            SET widget:TEXT TO "" + value.
+        }.
+    }.
+    IF breshitInputWidgets:HASKEY("boosterPreigniteMainThreshold") {
+        SET breshitInputWidgets["boosterPreigniteMainThreshold"]:ENABLED TO userInputs["ignitionSync"].
+    }.
+}.
+
 // Function to call the GUI with series-specific configuration. Called once after registering systems.
 DECLARE FUNCTION startBreshitGui {
     DECLARE PARAMETER windowTitle IS shipName.
@@ -194,8 +213,9 @@ DECLARE FUNCTION buildBreshitSystemsPanel {
     DECLARE PARAMETER parentBox IS guiState["window"].
 
     LOCAL panel IS parentBox:ADDVBOX().
+    SET breshitInputWidgets TO LEXICON().
     guiAddHeading(panel, "LAUNCH").
-    guiAddNumberField(panel, "Countdown (s)", userInputs["launchCountdown"], {
+    SET breshitInputWidgets["launchCountdown"] TO guiAddNumberField(panel, "Countdown (s)", userInputs["launchCountdown"], {
         PARAMETER newValue.
         SET userInputs["launchCountdown"] TO MAX(0, ROUND(newValue, 0)).
     }).
@@ -203,7 +223,7 @@ DECLARE FUNCTION buildBreshitSystemsPanel {
 
     guiAddHeading(panel, "BOOSTER / ENGINE").
     LOCAL preigniteField IS 0. // Set below; captured by the toggle so it can grey the field when ignition sync is off.
-    guiAddToggle(panel, "Sync Main Ignition To Booster Fuel", userInputs["ignitionSync"], {
+    SET breshitInputWidgets["ignitionSync"] TO guiAddToggle(panel, "Sync Main Ignition To Booster Fuel", userInputs["ignitionSync"], {
         PARAMETER isOn.
         SET userInputs["ignitionSync"] TO isOn.
         SET preigniteField:ENABLED TO isOn.
@@ -213,15 +233,16 @@ DECLARE FUNCTION buildBreshitSystemsPanel {
         SET userInputs["boosterPreigniteMainThreshold"] TO newValue.
     }).
     SET preigniteField:ENABLED TO userInputs["ignitionSync"]. // Only editable when main ignition is synced to booster fuel.
-    guiAddNumberField(panel, "Booster Separation Fuel level (%)", userInputs["separationBoosterPercentage"], {
+    SET breshitInputWidgets["boosterPreigniteMainThreshold"] TO preigniteField.
+    SET breshitInputWidgets["separationBoosterPercentage"] TO guiAddNumberField(panel, "Booster Separation Fuel level (%)", userInputs["separationBoosterPercentage"], {
         PARAMETER newValue.
         SET userInputs["separationBoosterPercentage"] TO newValue.
     }).
-    guiAddNumberField(panel, "Residual Cutoff Fuel %", userInputs["remainingFuelPercentage"], {
+    SET breshitInputWidgets["remainingFuelPercentage"] TO guiAddNumberField(panel, "Residual Cutoff Fuel %", userInputs["remainingFuelPercentage"], {
         PARAMETER newValue.
         SET userInputs["remainingFuelPercentage"] TO newValue.
     }).
-    guiAddNumberField(panel, "Ignition Grace (s)", userInputs["mainEngineStartThreshold"], {
+    SET breshitInputWidgets["mainEngineStartThreshold"] TO guiAddNumberField(panel, "Ignition Grace (s)", userInputs["mainEngineStartThreshold"], {
         PARAMETER newValue.
         SET userInputs["mainEngineStartThreshold"] TO newValue.
     }).
@@ -234,6 +255,7 @@ DECLARE FUNCTION buildBreshitSystemsPanel {
     guiSpacer(4, panel).
     guiAddArmedAction(panel, "Reset To Program Defaults", {
         resetBreshitDefaults().
+        syncBreshitInputWidgets().
         logMessage("Breshit system parameters reset to defaults.", "info", TRUE, FALSE, TRUE).
     }).
     IF manualDestructAllowed {
@@ -241,11 +263,11 @@ DECLARE FUNCTION buildBreshitSystemsPanel {
         guiAddHeading(panel, "DESTRUCT").
 
         IF hasAutoDestruct {
-            guiAddNumberField(panel, "Destruct Alt (m)", userInputs["destructAlt"], {
+            SET breshitInputWidgets["destructAlt"] TO guiAddNumberField(panel, "Destruct Alt (m)", userInputs["destructAlt"], {
                 PARAMETER newValue.
                 SET userInputs["destructAlt"] TO newValue.
             }).
-            guiAddToggle(panel, "Use Radar Alt", userInputs["useRadarAlt"], {
+            SET breshitInputWidgets["useRadarAlt"] TO guiAddToggle(panel, "Use Radar Alt", userInputs["useRadarAlt"], {
                 PARAMETER isOn.
                 SET userInputs["useRadarAlt"] TO isOn.
             }).

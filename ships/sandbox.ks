@@ -46,8 +46,7 @@ SET flightData["descentCaptured"] TO FALSE.
 SET flightData["launchGeo"] TO SHIP:GEOPOSITION.
 
 RUNONCEPATH("0:/lib/gui/gui.ks"). // Load the shared GUI toolkit (panels loaded per-need below).
-RUNONCEPATH("0:/lib/gui/panels/telemetryPanel.ks"). // Stock panels this sandbox lists.
-RUNONCEPATH("0:/lib/gui/panels/flightDataPanel.ks").
+RUNONCEPATH("0:/lib/gui/panels/resourcesPanel.ks"). // Current read-only stock panel this sandbox lists.
 logMessage("GUI sandbox loaded.", "system", TRUE, FALSE, TRUE).
 // --------------------------------------------------------------
 
@@ -146,12 +145,12 @@ SET guiConfig["logoHeight"] TO 220.          // Logo height in pixels (360 / 1.6
 // SET guiConfig["background"] TO "docs/images/backdrop". // Darkened logo; leave "" to reuse the bright logo.
 // ------------------------------------------------------------------------------
 
-// Build a tiny two-tab dashboard: your panel, plus the stock FLIGHT tab next to it
+// Build a tiny two-tab dashboard: your panel, plus the stock RESOURCES tab next to it
 // so you can compare yours against a "real" one. Add more guiAddTab lines to
 // experiment with more panels.
 guiResetLayout().
 guiAddTab("SANDBOX", LIST(buildSandboxPanel@)).
-guiAddTab("FLIGHT",  LIST(buildTelemetryPanel@, buildFlightDataPanel@)).
+guiAddTab("RESOURCES", LIST(buildResourcesPanel@)).
 
 startDashboard("GUI SANDBOX"). // Build, show, and start the refresh timer.
 // --------------------------------------------------------------
