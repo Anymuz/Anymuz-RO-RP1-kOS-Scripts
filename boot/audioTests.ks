@@ -2,4 +2,4 @@
 WAIT UNTIL SHIP:UNPACKED.
 WAIT 2.
 CORE:DOEVENT("Open Terminal").
-RUNPATH("0:/testAudio.ks"). 
+RUNPATH("0:/system/testAudio.ks"). 

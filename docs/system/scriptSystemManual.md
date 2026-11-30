@@ -644,7 +644,7 @@ This is the best concrete example to follow while reading the code.
 `ships/breshit/Breshit-R1.ks` runs and does the following:
 
 1. loads `programs/breshit.ks`
-2. calls `initalizeProgram()`
+2. calls `initalizeProgram()` and halts the rest of the sequence if it returns `FALSE` (no power) - the same pattern as `docs/script-templates/ship-template.ks`
 3. loads `lib/gui/gui.ks`
 4. seeds `launchCountdown`
 5. seeds `guiParams["destructAlt"]`
@@ -867,7 +867,11 @@ appearing before the code that uses them.
 
 ### Add a new ship in an existing family
 
-1. copy an existing ship file in that family
+Step-by-step instructions with the templates are in
+[docs/programmersGuide.md](../programmersGuide.md).
+
+1. copy an existing ship file in that family, or start from a template in
+   `docs/script-templates/`
 2. rename it to match the exact in-game vessel name
 3. change the per-ship values at the top
 4. keep the existing flow unless this ship really needs a different one
@@ -990,6 +994,7 @@ Once you answer that, the correct file is usually obvious.
 This manual is the broad map. These docs are the best detailed companions.
 
 - `README.md` for the top-level repo map
+- `docs/programmersGuide.md` for writing program and ship scripts from the templates
 - `docs/system/main.md` for bootstrap globals
 - `docs/system/loadShip.md` for naming and dispatch rules
 - `docs/lib/launch.md` for launch sequencing details

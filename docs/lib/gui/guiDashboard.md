@@ -16,7 +16,7 @@ drives its lifecycle. This is the only GUI file a ship/program normally calls.
 
 ## Functions
 - `buildDashboard(title, width)` - create a window and build every tab/panel listed in `guiLayout` via `guiAddTabs`. If `guiLayout` is empty, calls `guiUseStandardLayout` first.
-- `guiUseStandardLayout()` - load the full shared panel bundle (`guiPanels.ks`) and populate `guiLayout` with the standard tabs. Opt-in; used by the generic fallback and sandbox.
+- `guiUseStandardLayout()` - load the full shared panel bundle (`guiPanels.ks`) and populate `guiLayout` with the standard tabs (RESOURCES, SCIENCE - only builders the bundle provides). Opt-in; used by the generic fallback.
 - `startDashboard(title, refreshInterval)` - build, show, do a first refresh, arm the timed refresh, and log that the GUI is online.
 - `stopDashboard()` - disarm the refresh, dispose the window, and log closure.
 - `guiResetLayout()` - empty `guiLayout` so you can rebuild it from scratch.

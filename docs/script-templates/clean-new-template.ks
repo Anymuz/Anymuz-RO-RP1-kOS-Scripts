@@ -6,15 +6,19 @@ RUNONCEPATH("0:/programs/"+ shipSeries:TOLOWER() +".ks").
 // --------------------------------------------------------------
 
 // STARTUP
-InitalizeProgram(). 
-// --------------------------------------------------------------
+// initalizeProgram() returns FALSE with no power; nothing below may run then.
+IF NOT initalizeProgram() {
+    logMessage("Startup aborted: mission sequence halted.", "critical", TRUE, FALSE, TRUE).
+} ELSE {
+    // --------------------------------------------------------------
 
-// LAUNCH SEQUENCE
-// --------------------------------------------------------------
+    // LAUNCH SEQUENCE
+    // --------------------------------------------------------------
 
-// POST LAUNCH SYSTEMS
-// --------------------------------------------------------------
+    // POST LAUNCH SYSTEMS
+    // --------------------------------------------------------------
 
-// HOLD PROGRAM
-WAIT UNTIL FALSE.
+    // HOLD PROGRAM
+    WAIT UNTIL FALSE.
+}.
 // --------------------------------------------------------------

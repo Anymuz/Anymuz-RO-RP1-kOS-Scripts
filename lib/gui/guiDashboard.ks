@@ -28,12 +28,8 @@ DECLARE FUNCTION guiAddTab {
 DECLARE FUNCTION guiUseStandardLayout {
     RUNONCEPATH("0:/lib/gui/guiPanels.ks").
     guiResetLayout().
-    guiAddTab("FLIGHT",   LIST(buildTelemetryPanel@, buildFlightDataPanel@)).
-    guiAddTab("ENGINE",   LIST(buildEnginePanel@)).
-    guiAddTab("LAUNCH",   LIST(buildLaunchPanel@)).
     guiAddTab("RESOURCES", LIST(buildResourcesPanel@)).
-    guiAddTab("RECOVERY", LIST(buildRecoveryPanel@)).
-    guiAddTab("SYSTEMS",  LIST(buildSystemsPanel@, buildAutomationPanel@, buildControlsPanel@, buildAudioPanel@)).
+    guiAddTab("SCIENCE",   LIST(buildSciencePanel@)).
 }.
 
 // Builds the tabbed window from the layout
