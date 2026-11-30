@@ -125,6 +125,8 @@ logMessage(message, messageType, consoleTimestamp, playSound, outputToConsole).
 
 ## Adding a new ship
 
+Full walkthrough with the templates: [docs/programmersGuide.md](docs/programmersGuide.md).
+
 1. Pick a family. If the family does not exist yet, add `programs/<family>.ks` first.
 2. Create `ships/<family>/<ShipName>.ks`. The file name must match the in-game vessel name exactly (case-sensitive, with the `-` separator that `loadShip.ks` splits on).
 3. Copy the structure of an existing ship in the same family. Override per-vehicle values at the top.
@@ -151,6 +153,7 @@ logMessage(message, messageType, consoleTimestamp, playSound, outputToConsole).
 | Script | Doc |
 | --- | --- |
 | Read-as-you-go system manual | [docs/system/scriptSystemManual.md](docs/system/scriptSystemManual.md) |
+| Programmer's guide: program and ship scripts from templates | [docs/programmersGuide.md](docs/programmersGuide.md) |
 | `boot/boot.ks` | [docs/boot/boot.md](docs/boot/boot.md) |
 | `boot/audioTests.ks` | [docs/boot/audioTests.md](docs/boot/audioTests.md) |
 | `system/main.ks` | [docs/system/main.md](docs/system/main.md) |

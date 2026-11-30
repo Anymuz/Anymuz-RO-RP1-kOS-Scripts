@@ -69,6 +69,7 @@ DECLARE FUNCTION outputFlightData {
 
 // HIGHLY DEPENDEND FUNCTION - DO NOT CALL OUTSIDE SHIP SCRIPT
 // Do not call this function directly, it is called by the ship specific script initalize function.
+// Returns FALSE when there is no power; the caller must stop its sequence on FALSE.
 DECLARE FUNCTION initalizeProgram {
     LOCAL powerLevel IS 0.
     IF shipResources:HASKEY("ElectricCharge") {
@@ -78,7 +79,7 @@ DECLARE FUNCTION initalizeProgram {
     IF powerLevel <= 0 {
         logMessage("No electrical power feed, check connections and battery levels.", "critical", TRUE, FALSE, TRUE).
         logMessage("Operation impossible without power, possible false positive. Abort.", "critical", TRUE, TRUE, TRUE).
-        RETURN.
+        RETURN FALSE.
     } 
     ELSE {
         WAIT 0.2.
@@ -89,6 +90,7 @@ DECLARE FUNCTION initalizeProgram {
         logMessage("Initalizing onboard systems", "system", TRUE, FALSE, TRUE).
         startupMessage(powerLevel).
         WAIT 0.1.
+        RETURN TRUE.
     }.
 }.
 // --------------------------------------------------------------
