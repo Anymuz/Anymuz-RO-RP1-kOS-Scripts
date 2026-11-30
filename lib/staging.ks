@@ -15,8 +15,12 @@ DECLARE FUNCTION armApogeeStaging {
 
     LOCAL fired IS FALSE.
 
-    // Resolved up front so the trigger only has to fire
-    LOCAL separatorModules IS resolveTaggedActionModules(separatorTag, actionName).
+    // Resolved up front so the trigger only has to fire.
+    // A blank tag would match every untagged part in kOS, so it means "no separator".
+    LOCAL separatorModules IS LIST().
+    IF separatorTag <> "" {
+        SET separatorModules TO resolveTaggedActionModules(separatorTag, actionName).
+    }.
     IF separatorModules:LENGTH = 0 {
         logMessage("Apogee event: no part tagged '" + separatorTag + "' has action '" + actionName + "'.", "warning", TRUE, FALSE, TRUE).
     }.
