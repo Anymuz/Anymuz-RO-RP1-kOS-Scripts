@@ -45,7 +45,7 @@ IF NOT initalizeProgram() {
     // --------------------------------------------------------------
 
     // HOLD PROGRAM
-    // * The line below is needed to prevent the script stopping when 
+    // * The line below is needed to prevent the script stopping when
     // * systems may still be being monitored.
     // * Only use it if not using /ships/[variant]/[ship-script].ks at initalization.
     WAIT UNTIL FALSE.
